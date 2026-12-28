@@ -34,14 +34,18 @@ done
 rsync -a --exclude='node_modules' --exclude='.remotion' \
     "$SCRIPT_DIR/remotion/" "$SKILL_DIR/remotion/"
 
+# The installed copy renders on its own, so it needs its own node_modules
+echo "Installing Remotion dependencies..."
+(cd "$SKILL_DIR/remotion" && npm install --no-fund --no-audit)
+
 echo ""
 echo "Installed to: $SKILL_DIR"
 echo ""
 echo "Files copied:"
-find "$SKILL_DIR" -type f | sort | while read -r f; do
+find "$SKILL_DIR" -name node_modules -prune -o -type f -print | sort | while read -r f; do
     echo "  ${f#$SKILL_DIR/}"
 done
 echo ""
 echo "Next steps:"
-echo "  1. Run 'bash setup.sh' to install dependencies (if not done)"
+echo "  1. Run 'bash setup.sh' to install Python dependencies (if not done)"
 echo "  2. Use /shorts in Claude Code to start the interactive pipeline"

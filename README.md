@@ -35,7 +35,7 @@ Claude Code guides you through a 10-step interactive pipeline:
 ## Prerequisites
 
 - **FFmpeg** (system package)
-- **Python 3.10+**
+- **Python 3.10–3.12**, or [uv](https://docs.astral.sh/uv/) (which `setup.sh` uses to provide Python 3.12)
 - **Node.js 18+**
 - **Claude Code** (CLI)
 - **NVIDIA GPU** recommended (for CUDA transcription + NVENC encoding)
@@ -69,7 +69,7 @@ bash install.sh
 ### What `setup.sh` does
 
 - Creates a Python virtual environment at `~/.shorts-skill/` (or reuses `~/.video-skill/` if it exists)
-- Installs `faster-whisper`, `mediapipe`, `numpy`, `opencv-python`, and PyTorch (CUDA or CPU variant)
+- Installs the Python packages from `requirements.txt`, plus PyTorch with CUDA if an NVIDIA GPU is detected
 - Runs `npm install` in the `remotion/` directory
 - Checks for system dependencies (FFmpeg, jq)
 

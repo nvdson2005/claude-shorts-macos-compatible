@@ -1,4 +1,7 @@
 faster-whisper>=1.0.0
-mediapipe>=0.10.0
+# faster-whisper 1.2.1 uses an av.open() option that av 19 removed
+av<19
+# 0.10.30 removed mp.solutions, which the face detection code uses
+mediapipe>=0.10.0,<0.10.30
 numpy>=1.24.0
 opencv-python>=4.8.0
